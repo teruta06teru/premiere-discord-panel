@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><link rel="stylesheet" href="panel.css"></head>
+<body>
+  <div id="toolbar"><input id="address" type="text" aria-label="Webアドレス" placeholder="https://…" value="https://discord.com/app"><button id="go">開く</button><button id="reload" title="再読込" aria-label="再読込">↻</button></div>
+  <div id="bookmark-bar"><div id="bookmarks" aria-label="ブックマーク"></div><button id="add-current" title="現在のアドレスを保存" aria-label="現在のアドレスをブックマーク">＋</button><button id="manage" title="ブックマークを管理">編集</button></div>
+  <div id="manager" style="display:none">
+    <div id="manager-heading"><span class="heading">ブックマーク</span><button id="close-manager">閉じる</button></div>
+    <p class="hint">よく使うサイトを、アイコンからすぐに。</p>
+    <div id="bookmark-list"></div>
+    <div id="editor"><span id="editor-heading" class="subheading">サイトを追加</span>
+      <label for="bookmark-name">名前</label><input id="bookmark-name" type="text" aria-label="ブックマーク名" placeholder="例：YouTube" maxlength="60">
+      <label for="bookmark-url">URL</label><input id="bookmark-url" type="text" aria-label="ブックマークURL" placeholder="https://…">
+      <div id="editor-actions"><button id="cancel-edit">入力をクリア</button><button id="save-bookmark" class="primary">保存</button></div>
+    </div>
+  </div>
+  <div id="status" role="status">読み込み待ち</div>
+  <webview id="browser" width="100%" height="600px"></webview>
+  <script src="navigation.js"></script><script src="bookmarks.js"></script><script src="panel.js"></script>
+</body></html>
